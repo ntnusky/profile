@@ -5,11 +5,11 @@ class profile::services::memcache::firewall {
     'value_type'    => Integer,
   })
 
-  ::profile::firewall::infra::region { 'Memcached TCP':
+  ::profile::firewall::infra::all { 'Memcached TCP':
     port               => $memcached_port,
     transport_protocol => 'tcp',
   }
-  ::profile::firewall::infra::region { 'Memcached UDP':
+  ::profile::firewall::infra::all { 'Memcached UDP':
     port               => $memcached_port,
     transport_protocol => 'udp',
   }
