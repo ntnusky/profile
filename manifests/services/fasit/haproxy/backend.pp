@@ -6,7 +6,7 @@ class profile::services::fasit::haproxy::backend {
   })
 
   ::profile::services::haproxy::backend { 'Shiftleader2':
-    backend   => 'bk_fasit2',
+    backend   => 'bk_fasit',
     interface => $if,
     options   => [ 'check inter 5s', ],
     port      => '80',

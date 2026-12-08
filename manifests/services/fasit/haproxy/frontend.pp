@@ -7,9 +7,9 @@ class profile::services::fasit::haproxy::frontend {
 
   include ::profile::services::haproxy::web
 
-  profile::services::haproxy::tools::collect { 'bk_fasit2': }
+  profile::services::haproxy::tools::collect { 'bk_fasit': }
 
-  haproxy::backend { 'bk_fasit2':
+  haproxy::backend { 'bk_fasit':
     collect_exported => false,
     mode             => 'http',
     options          => {
@@ -22,7 +22,7 @@ class profile::services::fasit::haproxy::frontend {
   }
 
   if($collectall) {
-    Haproxy::Balancermember <<| listening_service == 'bk_fasit2' |>>
+    Haproxy::Balancermember <<| listening_service == 'bk_fasit' |>>
   } else {
     $region_fallback = lookup('profile::region', {
       'default_value' => undef,
@@ -35,8 +35,8 @@ class profile::services::fasit::haproxy::frontend {
 
     # If there is defined an override-list for a certain haproxy-backend, use
     # that list as the list of regions to collect servers from.
-    if('bk_fasit2' in $overrides) {
-      $regions = [] + $overrides['bk_fasit2']
+    if('bk_fasit' in $overrides) {
+      $regions = [] + $overrides['bk_fasit']
 
     # Otherwise use the haproxy-servers region
     } else {
@@ -44,7 +44,7 @@ class profile::services::fasit::haproxy::frontend {
     }
 
     $regions.each | $region | {
-      Haproxy::Balancermember <<| listening_service == 'bk_fasit2' and
+      Haproxy::Balancermember <<| listening_service == 'bk_fasit' and
           tag == "region-${region}" |>>
     }
   }
