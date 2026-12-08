@@ -7,7 +7,7 @@ class profile::services::fasit {
   include ::profile::services::fasit::haproxy::backend
   include ::profile::services::fasit::install
 
-  ::profile::services::fasit::vhost {
+  class { '::profile::services::fasit::vhost':
     hostname          => $hostname,
     access_log_format => 'forwarded',
   }
