@@ -49,7 +49,7 @@ class profile::services::fasit::config {
       setting => 'loglevel',
       value   => $loglevel,
       *       => $common;
-    'fasit-fernet-key':
+    'fasit-cors':
       section => 'cors',
       setting => 'origin',
       value   => $origin,
