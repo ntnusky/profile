@@ -5,7 +5,7 @@ define profile::services::fasit::config::database (
   String            $database_password,
   String            $database_name = $name,
   Integer[0,65535]  $database_port = 3306,
-  String            $region = undef,
+  Optional[String]  $region = undef,
 ) {
   include ::profile::services::fasit::deps
 
