@@ -7,7 +7,7 @@ define profile::services::fasit::config::user (
   ini_setting { "fasit-user-${name}":
     ensure  => 'present',
     section => 'users',
-    path    => '/etc/fasit/fasit.ini',
+    path    => '/etc/fasit/settings.ini',
     setting => $name,
     tag     => 'fasit-config',
     value   => $key,

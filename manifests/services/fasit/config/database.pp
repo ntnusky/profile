@@ -17,7 +17,7 @@ define profile::services::fasit::config::database (
 
   $common = {
     'ensure'  => 'present',
-    'path'    => '/etc/fasit/fasit.ini',
+    'path'    => '/etc/fasit/settings.ini',
     'section' => $section,
     'tag'     => 'fasit-config',
   }

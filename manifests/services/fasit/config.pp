@@ -28,7 +28,7 @@ class profile::services::fasit::config {
 
   $common = {
     'ensure' => 'present',
-    'path'   => '/etc/fasit/fasit.ini',
+    'path'   => '/etc/fasit/settings.ini',
     'tag'    => 'fasit-config',
   }
 
