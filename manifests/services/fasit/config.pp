@@ -63,6 +63,7 @@ class profile::services::fasit::config {
       database_name     => $data['name'],
       database_user     => $data['user'],
       database_password => $data['password'],
+      service           => $data['service'],
       region            => $data['region'],
     }
   }

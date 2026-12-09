@@ -5,14 +5,21 @@ define profile::services::fasit::config::database (
   String            $database_password,
   String            $database_name = $name,
   Integer[0,65535]  $database_port = 3306,
+  Optional[String]  $service = undef,
   Optional[String]  $region = undef,
 ) {
   include ::profile::services::fasit::deps
 
-  if($region) {
-    $section = "database_${name}_${region}"
+  if($service) {
+    $servicename = $service
   } else {
-    $section = "database_${name}"
+    $servicename = $name
+  }
+
+  if($region) {
+    $section = "database_${servicename}_${region}"
+  } else {
+    $section = "database_${servicename}"
   }
 
   $common = {
