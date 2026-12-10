@@ -21,7 +21,7 @@ class profile::services::fasit::vhost (
     }
   }
 
-  apache::vhost { "fastAPI-${hostname}":
+  apache::vhost { "fasitAPI-${hostname}":
     docroot                     => '/var/lib/fasit',
     servername                  => $hostname,
     tag                         => 'fasit-vhost',
