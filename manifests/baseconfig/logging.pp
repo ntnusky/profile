@@ -1,4 +1,6 @@
 # This class installs and configures remote-logging for our servers.
+# TODO: If the repo-handling is fixed in puppet-filebeat by time of
+# our prouction rollout, revert our manual repo management
 class profile::baseconfig::logging {
   $loggservers = lookup('profile::logstash::servers', {
     'value_type'    => Variant[Boolean, Array[String]],
