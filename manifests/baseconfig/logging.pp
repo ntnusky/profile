@@ -35,7 +35,6 @@ class profile::baseconfig::logging {
       }
     }
 
-
     # Install and configure filebeat.
     class { 'filebeat':
       enable_conf_modules => true,
@@ -49,5 +48,7 @@ class profile::baseconfig::logging {
       },
       require             => Apt::Source['beats'],
     }
+
+    Apt::Source['beats'] -> Exec['apt_update'] -> Class['filebeat']
   }
 }
