@@ -18,6 +18,7 @@ class profile::baseconfig::logging {
       exec { 'import-elastic-gpg-key':
         command => 'wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | gpg --dearmor > /etc/apt/keyrings/elastic-archive-keyring.gpg',
         creates => '/etc/apt/keyrings/elastic-archive-keyring.gpg',
+        path    => [ '/bin', '/usr/bin', '/sbin', '/usr/sbin' ],
         notify  => Exec['apt_update'],
       }
     }
