@@ -29,7 +29,7 @@ class profile::baseconfig::logging {
         location => $repo_url,
         release  => 'stable',
         repos    => 'main',
-        keyring  => '/etc/apt/keyring/elastic-archive-keyring.gpg',
+        keyring  => '/etc/apt/keyrings/elastic-archive-keyring.gpg',
         require  => Exec['import-elastic-gpg-key'],
         notify   => Exec['apt_update'],
       }
