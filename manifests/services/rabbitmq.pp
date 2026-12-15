@@ -28,6 +28,26 @@ class profile::services::rabbitmq {
       },
       require    => Class['rabbitmq'],
     }
+
+    rabbitmq_policy { 'quorum-policy@openstack':
+      applyto    => 'quorum_queues',
+      pattern    => '^(?!amq\.).*',
+      definition => {
+        'expires'     => '86400000',
+        'message-ttl' => '600000',
+      },
+      require    => Class['rabbitmq'],
+    }
+
+    rabbitmq_policy { 'stream-policy@openstack':
+      applyto    => 'streams',
+      pattern    => '.*_fanout.*',
+      definition => {
+        'max-length-bytes'              => '15000000',
+        'stream-max-segment-size-bytes' => '5000000',
+      },
+      require    => Class['rabbitmq'],
+    }
   } else {
     $cluster_config = {}
   }
@@ -51,13 +71,22 @@ class profile::services::rabbitmq {
     password => $rabbitpass,
     provider => 'rabbitmqctl',
   }
+  -> rabbitmq_vhost { 'openstack':
+    ensure             => present,
+    default_queue_type => 'quorum',
+  }
   -> rabbitmq_user_permissions { "${rabbituser}@/":
     configure_permission => '.*',
     write_permission     => '.*',
     read_permission      => '.*',
     provider             => 'rabbitmqctl',
   }
-
+  -> rabbitmq_user_permissions { "${rabbituser}@openstack":
+    configure_permission => '.*',
+    write_permission     => '.*',
+    read_permission      => '.*',
+    provider             => 'rabbitmqctl',
+  }
   profile::utilities::logging::module { 'rabbitmq' :
     content => [{
       'module' => 'rabbitmq',
