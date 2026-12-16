@@ -61,7 +61,7 @@ class profile::services::rabbitmq {
   class { '::rabbitmq':
     erlang_cookie            => $secret,
     manage_python            => false,
-    repos_ensure             => false,
+    repos_ensure             => true,
     wipe_db_on_cookie_change => true,
     ipv6                     => $ipv6,
     *                        => $cluster_config,
