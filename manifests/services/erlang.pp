@@ -32,8 +32,8 @@ class profile::services::erlang {
         id     => '0A9AF2115F4687BD29803A206B73A36E6026DFCA',
         source => 'https://keys.openpgp.org/vks/v1/by-fingerprint/0A9AF2115F4687BD29803A206B73A36E6026DFCA',
       },
-      notify        => Exec['apt_update'],
-      before        => Apt::Pin['erlang'],
+      notify   => Exec['apt_update'],
+      before   => Apt::Pin['erlang'],
     }
 
     apt::pin { 'erlang':
