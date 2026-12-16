@@ -11,7 +11,7 @@ class profile::services::rabbitmq {
     'default_value' => false,
   })
 
-  require ::profile::services::erlang
+  #require ::profile::services::erlang
   include ::profile::services::rabbitmq::firewall
   include ::profile::services::rabbitmq::sudo
 
