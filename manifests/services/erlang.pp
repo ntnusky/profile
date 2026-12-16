@@ -25,7 +25,6 @@ class profile::services::erlang {
     }
 
     apt::source { 'erlang':
-      source_format => 'sources',
       location      => "https://deb1.rabbitmq.com/rabbitmq-erlang/ubuntu/${distro}",
       release       => $distro,
       repos         => 'main',
