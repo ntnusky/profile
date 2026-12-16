@@ -25,15 +25,16 @@ class profile::services::erlang {
     }
 
     apt::source { 'erlang':
-      location => "https://deb1.rabbitmq.com/rabbitmq-erlang/ubuntu/${distro}",
-      release  => $distro,
-      repos    => 'main',
-      key      => {
+      source_format => 'sources',
+      location      => "https://deb1.rabbitmq.com/rabbitmq-erlang/ubuntu/${distro}",
+      release       => $distro,
+      repos         => 'main',
+      key           => {
         name   => 'erlang.asc',
         source => 'https://keys.openpgp.org/vks/v1/by-fingerprint/0A9AF2115F4687BD29803A206B73A36E6026DFCA',
       },
-      notify   => Exec['apt_update'],
-      before   => Apt::Pin['erlang'],
+      notify        => Exec['apt_update'],
+      before        => Apt::Pin['erlang'],
     }
 
     apt::pin { 'erlang':
