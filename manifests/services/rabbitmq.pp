@@ -17,6 +17,10 @@ class profile::services::rabbitmq {
 
   if ( $cluster_nodes ) {
     $cluster_config = {
+      cluster       => {
+        'name'      => 'openstack-cluster',
+        'init_node' => $cluster_nodes[0],
+      },
       config_cluster => true,
       cluster_nodes  =>  $cluster_nodes,
     }
