@@ -71,6 +71,9 @@ class profile::services::rabbitmq {
     password => $rabbitpass,
     provider => 'rabbitmqctl',
   }
+  -> rabbitmq_vhost { '/':
+    ensure             => present,
+  }
   -> rabbitmq_vhost { 'openstack':
     ensure             => present,
     default_queue_type => 'quorum',
