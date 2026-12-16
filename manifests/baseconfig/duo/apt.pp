@@ -11,7 +11,6 @@ class profile::baseconfig::duo::apt {
 
   apt::source { 'duo':
     architecture => 'amd64',
-    comment      => '',
     location     => $location,
     key          => {
       name   => 'DUO-GPG-PUBLIC-KEY.asc',
